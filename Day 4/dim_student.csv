@@ -1,0 +1,21 @@
+student_key,student_id,first_name,last_name,email,date_of_birth,nationality,gender,campus,programme,entry_year
+1,3001,Amara,Perera,amara.p@thara.example,1999-01-24,Sri Lankan,M,Colombo,BSc (Hons) Computing,2022
+2,3002,Nimal,Silva,nimal.silva@thara.example,1999-11-24,Sri Lankan,M,Kandy,BSc (Hons) Computing,2024
+3,3003,Kavya,Fernando,kavya.f@thara.example,1998-02-07,Sri Lankan,F,Colombo,BSc (Hons) Computing,2024
+4,3004,Ruwan,Jayasuriya,ruwan.j@thara.example,2001-12-21,Sri Lankan,F,Colombo,HND Software Engineering,2022
+5,3005,Dilani,Wickramasinghe,dilani.w@thara.example,1998-03-23,Sri Lankan,F,Online,BSc (Hons) Computing,2023
+6,3006,Chamara,Bandara,chamara.b@thara.example,2001-06-04,Sri Lankan,M,Colombo,HND Software Engineering,2023
+7,3007,Ishara,Gunawardena,ishara.g@thara.example,2003-10-09,Sri Lankan,F,Kandy,BSc (Hons) Computing,2024
+8,3008,Tharindu,Rathnayake,tharindu.r@thara.example,2004-02-18,Sri Lankan,Unknown,Online,HND Software Engineering,2024
+9,3009,Sanduni,Mendis,sanduni.m@thara.example,2001-12-03,Sri Lankan,Unknown,Colombo,HND Software Engineering,2024
+10,3010,Lahiru,Peiris,lahiru.p@thara.example,,Sri Lankan,M,Kandy,HND Software Engineering,2023
+11,3011,Achini,Rajapaksa,achini.r@thara.example,2003-03-12,Sri Lankan,M,Online,HND Software Engineering,
+12,3012,Kasun,Dissanayake,kasun.d@thara.example,1999-10-21,Sri Lankan,F,Online,BSc (Hons) Computing,2024
+13,3013,Nadeesha,Ekanayake,nadeesha.e@thara.example,2000-08-13,Sri Lankan,M,Online,BSc (Hons) Computing,2024
+14,3014,Buddhika,Karunaratne,buddhika.k@thara.example,2003-01-08,Sri Lankan,M,Kandy,HND Software Engineering,2023
+15,3015,Hansi,Weerasinghe,hansi.w@thara.example,1999-04-19,Sri Lankan,M,Online,HND Software Engineering,2022
+16,3016,Priya,Kumar,priya.kumar@thara.example,2004-11-15,Indian,F,Colombo,BSc (Hons) Computing,2023
+17,3017,Ahmed,Rizwan,ahmed.r@thara.example,2002-12-19,Maldivian,F,Kandy,HND Software Engineering,2024
+18,3018,Mohamed,Faisal,mohamed.f@thara.example,,Maldivian,Unknown,Unknown,Unknown,
+19,3019,Zhang,Wei,zhang.wei@thara.example,,Chinese,Unknown,Unknown,Unknown,
+20,3020,Ayesha,Khan,ayesha.khan@thara.example,,Pakistani,Unknown,Unknown,Unknown,

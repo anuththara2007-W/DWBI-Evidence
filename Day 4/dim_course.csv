@@ -1,0 +1,8 @@
+course_key,course_id,course_name,department,credits,level
+1,2001,Database Systems,Computing,15,Level 4
+2,2002,Web Development,Computing,15,Level 4
+3,2003,Object Oriented Programming,Computing,20,Level 4
+4,2004,Data Warehousing and Business Intelligence,Computing,15,Level 4
+5,2005,Financial Accounting,Business,15,Level 4
+6,2006,Marketing Principles,Business,15,Level 4
+7,2007,Networking Fundamentals,Computing,20,Level 4
