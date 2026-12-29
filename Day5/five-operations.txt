@@ -1,0 +1,147 @@
+﻿DAY 5 LAB - OLAP EVIDENCE
+Warehouse: thara, schema warehouse
+Captured with psql against the restored warehouse; fact table contains 73 rows.
+psql displays SQL NULL values as blank cells.
+
+STEP 4 - SLICE
+One term (Semester 1 of 2024/2025), compared by department.
+
+SELECT dc.department, SUM(fe.enrollment_count) AS enrollments
+FROM fact_enrollment fe
+JOIN dim_student ds ON fe.student_key = ds.student_key
+JOIN dim_course dc ON fe.course_key = dc.course_key
+JOIN dim_date dd ON fe.date_key = dd.date_key
+WHERE dd.academic_year = '2024/2025' AND dd.semester = 'Semester 1'
+GROUP BY dc.department
+ORDER BY dc.department;
+
+ department | enrollments
+------------+------------
+ Business   |          6
+ Computing  |         25
+(2 rows)
+
+STEP 5 - DICE
+Computing courses in 2024/2025 at Colombo and Kandy, grouped by campus and semester.
+
+SELECT ds.campus, dd.semester, SUM(fe.enrollment_count) AS enrollments
+FROM fact_enrollment fe
+JOIN dim_student ds ON fe.student_key = ds.student_key
+JOIN dim_course dc ON fe.course_key = dc.course_key
+JOIN dim_date dd ON fe.date_key = dd.date_key
+WHERE dc.department = 'Computing'
+  AND dd.academic_year = '2024/2025'
+  AND ds.campus IN ('Colombo', 'Kandy')
+GROUP BY ds.campus, dd.semester
+ORDER BY ds.campus, dd.semester;
+
+ campus  |  semester  | enrollments
+---------+------------+------------
+ Colombo | Semester 1 |          7
+ Colombo | Semester 2 |          5
+ Kandy   | Semester 1 |          6
+ Kandy   | Semester 2 |          2
+(4 rows)
+
+STEP 7 - DRILL DOWN
+Enrollments by academic year, then semester.
+
+SELECT dd.academic_year, dd.semester, SUM(fe.enrollment_count) AS enrollments
+FROM fact_enrollment fe
+JOIN dim_date dd ON fe.date_key = dd.date_key
+GROUP BY dd.academic_year, dd.semester
+ORDER BY dd.academic_year, dd.semester;
+
+ academic_year |  semester  | enrollments
+---------------+------------+------------
+ 2023/2024     | Semester 1 |         10
+ 2023/2024     | Semester 2 |         11
+ 2024/2025     | Semester 1 |         31
+ 2024/2025     | Semester 2 |         21
+(4 rows)
+
+STEP 9 - ROLL UP
+Courses into departments and then the grand total.
+
+SELECT dc.department, dc.course_name, SUM(fe.enrollment_count) AS enrollments
+FROM fact_enrollment fe
+JOIN dim_course dc ON fe.course_key = dc.course_key
+GROUP BY ROLLUP (dc.department, dc.course_name)
+ORDER BY dc.department, dc.course_name;
+
+ department |                course_name                 | enrollments
+------------+--------------------------------------------+------------
+ Business   | Financial Accounting                       |          8
+ Business   | Marketing Principles                       |         10
+ Business   |                                            |         18
+ Computing  | Data Warehousing and Business Intelligence |         10
+ Computing  | Database Systems                           |         18
+ Computing  | Networking Fundamentals                    |          7
+ Computing  | Object Oriented Programming                |         10
+ Computing  | Web Development                            |         10
+ Computing  |                                            |         55
+            |                                            |         73
+(10 rows)
+
+STEP 10 - PIVOT
+One row per course, with a column for each academic year.
+
+SELECT dc.course_name,
+       SUM(fe.enrollment_count) FILTER (WHERE dd.academic_year = '2023/2024') AS "2023/2024",
+       SUM(fe.enrollment_count) FILTER (WHERE dd.academic_year = '2024/2025') AS "2024/2025"
+FROM fact_enrollment fe
+JOIN dim_course dc ON fe.course_key = dc.course_key
+JOIN dim_date dd ON fe.date_key = dd.date_key
+GROUP BY dc.course_name
+ORDER BY dc.course_name;
+
+                course_name                 | 2023/2024 | 2024/2025
+--------------------------------------------+-----------+-----------
+ Data Warehousing and Business Intelligence |         1 |         9
+ Database Systems                           |         7 |        11
+ Financial Accounting                       |         3 |          5
+ Marketing Principles                       |         4 |          6
+ Networking Fundamentals                    |         2 |          5
+ Object Oriented Programming                |         1 |          9
+ Web Development                            |         3 |          7
+(7 rows)
+
+PROVE IT - FACT ROW COUNT
+
+SELECT COUNT(*) AS fact_rows FROM fact_enrollment;
+
+ fact_rows
+-----------
+        73
+(1 row)
+
+PROVE IT - CUBE WITH GROUPING FLAGS
+
+SELECT dc.department, ds.campus,
+       GROUPING(dc.department) AS all_departments,
+       GROUPING(ds.campus) AS all_campuses,
+       SUM(fe.enrollment_count) AS enrollments
+FROM fact_enrollment fe
+JOIN dim_student ds ON fe.student_key = ds.student_key
+JOIN dim_course dc ON fe.course_key = dc.course_key
+GROUP BY CUBE (dc.department, ds.campus)
+ORDER BY dc.department, ds.campus;
+
+ department | campus  | all_departments | all_campuses | enrollments
+------------+---------+-----------------+--------------+------------
+ Business   | Colombo |               0 |            0 |          8
+ Business   | Kandy   |               0 |            0 |          5
+ Business   | Online  |               0 |            0 |          3
+ Business   | Unknown |               0 |            0 |          2
+ Business   |         |               0 |            1 |         18
+ Computing  | Colombo |               0 |            0 |         16
+ Computing  | Kandy   |               0 |            0 |         13
+ Computing  | Online  |               0 |            0 |         17
+ Computing  | Unknown |               0 |            0 |          9
+ Computing  |         |               0 |            1 |         55
+            | Colombo |               1 |            0 |         24
+            | Kandy   |               1 |            0 |         18
+            | Online  |               1 |            0 |         20
+            | Unknown |               1 |            0 |         11
+            |         |               1 |            1 |         73
+(15 rows)
