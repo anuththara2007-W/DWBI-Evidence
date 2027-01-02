@@ -1,0 +1,69 @@
+Query 1 – Campus verification
+
+thara=# SELECT ds.campus,
+thara-#        SUM(fe.enrollment_count) AS enrollments
+thara-# FROM fact_enrollment fe
+thara-# JOIN dim_student ds ON fe.student_key = ds.student_key
+thara-# GROUP BY ROLLUP (ds.campus)
+thara-# ORDER BY ds.campus;
+ campus  | enrollments
+---------+-------------
+ Colombo |          24
+ Kandy   |          18
+ Online  |          20
+ Unknown |          11
+         |          73
+(5 rows)
+
+
+thara=#
+
+
+Query 2 – Number cards verification
+
+thara=# SELECT SUM(fe.enrollment_count) AS total_enrollments,
+thara-#        COUNT(*) FILTER (
+thara(#            WHERE fe.grade IS NULL
+thara(#            AND dd.full_date < '2025-02-01'
+thara(#        ) AS missing_grades
+thara-# FROM fact_enrollment fe
+thara-# JOIN dim_date dd ON fe.date_key = dd.date_key;
+ total_enrollments | missing_grades
+-------------------+----------------
+                73 |              4
+(1 row)
+
+
+thara=#
+
+
+
+Query 3 – Find all missing grades
+
+thara=# SELECT COUNT(*) AS missing_grades
+thara-# FROM fact_enrollment fe
+thara-# WHERE fe.grade IS NULL;
+ missing_grades
+----------------
+             18
+(1 row)
+
+
+thara=#
+
+
+
+Query 4 – Total enrollments for 2024/2025
+
+thara=# SELECT SUM(fe.enrollment_count) AS total_enrollments
+thara-# FROM fact_enrollment fe
+thara-# JOIN dim_date dd ON fe.date_key = dd.date_key
+thara-# WHERE dd.academic_year = '2024/2025';
+ total_enrollments
+-------------------
+                52
+(1 row)
+
+
+thara=#
+
